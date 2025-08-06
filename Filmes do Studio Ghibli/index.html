@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Studio Ghibli - Explore os Filmes</title>
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600&family=Roboto+Slab:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ghibli-blue: #3a86b8;
+      --ghibli-yellow: #f8d56b;
+      --ghibli-cream: #f5f1e6;
+      --ghibli-brown: #5c4d3c;
+    }
+    
+    body {
+      font-family: 'Quicksand', sans-serif;
+      background-color: var(--ghibli-cream);
+      color: var(--ghibli-brown);
+      margin: 0;
+      padding: 0;
+      background-image: url('https://example.com/ghibli-bg.png');
+      background-size: cover;
+      background-attachment: fixed;
+      background-position: center;
+      min-height: 100vh;
+    }
+    
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 2rem;
+      background-color: rgba(245, 241, 230, 0.9);
+      box-shadow: 0 0 20px rgba(92, 77, 60, 0.2);
+      border-radius: 10px;
+      margin-top: 2rem;
+    }
+    
+    h1 {
+      font-family: 'Roboto Slab', serif;
+      color: var(--ghibli-blue);
+      text-align: center;
+      margin-bottom: 2rem;
+      font-size: 2.5rem;
+      text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+    }
+    
+    h2 {
+      color: var(--ghibli-blue);
+      margin-top: 0;
+    }
+    
+    .search-box {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+    
+    input[type="text"] {
+      flex: 1;
+      padding: 0.8rem;
+      border: 2px solid var(--ghibli-blue);
+      border-radius: 5px;
+      font-size: 1rem;
+      background-color: white;
+      transition: all 0.3s;
+    }
+    
+    input[type="text"]:focus {
+      outline: none;
+      border-color: var(--ghibli-yellow);
+      box-shadow: 0 0 5px var(--ghibli-yellow);
+    }
+    
+    button {
+      background-color: var(--ghibli-blue);
+      color: white;
+      border: none;
+      padding: 0.8rem 1.5rem;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 1rem;
+      font-weight: 600;
+      transition: all 0.3s;
+    }
+    
+    button:hover {
+      background-color: var(--ghibli-yellow);
+      color: var(--ghibli-brown);
+      transform: translateY(-2px);
+    }
+    
+    #resultado {
+      min-height: 300px;
+      border: 2px dashed var(--ghibli-blue);
+      border-radius: 10px;
+      padding: 1.5rem;
+      background-color: rgba(255, 255, 255, 0.7);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    
+    .movie-poster {
+      max-width: 200px;
+      border-radius: 5px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+      margin-bottom: 1rem;
+    }
+    
+    .movie-info {
+      text-align: center;
+    }
+    
+    .movie-title {
+      font-size: 1.8rem;
+      color: var(--ghibli-blue);
+      margin-bottom: 0.5rem;
+    }
+    
+    .movie-meta {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      margin-bottom: 1rem;
+      flex-wrap: wrap;
+    }
+    
+    .movie-meta span {
+      background-color: var(--ghibli-yellow);
+      padding: 0.3rem 0.8rem;
+      border-radius: 20px;
+      font-size: 0.9rem;
+    }
+    
+    .movie-description {
+      line-height: 1.6;
+      max-width: 600px;
+    }
+    
+    .placeholder-text {
+      color: var(--ghibli-blue);
+      opacity: 0.6;
+      font-style: italic;
+      text-align: center;
+    }
+    
+    footer {
+      text-align: center;
+      margin-top: 2rem;
+      padding: 1rem;
+      color: var(--ghibli-brown);
+      font-size: 0.9rem;
+    }
+    
+    @media (max-width: 600px) {
+      .container {
+        padding: 1rem;
+      }
+      
+      .search-box {
+        flex-direction: column;
+      }
+      
+      button {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Studio Ghibli Explorer</h1>
+    
+    <h2>Nome do filme:</h2>
+    
+    <div class="search-box">
+      <input type="text" id="filme" placeholder="Ex: A Viagem de Chihiro, Meu Amigo Totoro...">
+      <button id="buscar">Buscar</button>
+    </div>
+    
+    <div id="resultado">
+      <p class="placeholder-text">Pesquise um filme do Studio Ghibli para ver informações detalhadas</p>
+    </div>
+    
+    <footer>
+      © 2023 Studio Ghibli Explorer | Não afiliado ao Studio Ghibli
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
